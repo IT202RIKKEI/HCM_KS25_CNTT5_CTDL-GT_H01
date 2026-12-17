@@ -26,6 +26,9 @@ class ArrayStack:
     def size(self):
         return len(self._items)
 
+    def clear(self):
+        self._items.clear()
+
 
 class LichBaoHanh:
     def __init__(self):
@@ -39,23 +42,71 @@ class LichBaoHanh:
         self.ds_bao_hanh.append(ma_bao_hanh)
         self._lich_su.push(("dat", ma_bao_hanh))
         # HOAN_THIEN (Mục 4.4)
+        self._lam_lai.clear()
 
     def huy_bao_hanh(self, ma_bao_hanh):
         """Huỷ lần xuất hiện đầu tiên của ma_bao_hanh, ghi ("huy", ma_bao_hanh, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
         # HOAN_THIEN
-        pass
+
+        if ma_bao_hanh not in self.ds_bao_hanh:
+            return False
+
+        vi_tri = self.ds_bao_hanh.index(ma_bao_hanh)
+
+        self.ds_bao_hanh.pop(vi_tri)
+
+        self._lich_su.push(("huy", ma_bao_hanh, vi_tri))
+
+        self._lam_lai.clear()
+
+        return True
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã bảo hành.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
         # HOAN_THIEN
-        pass
+
+        if self._lich_su.is_empty():
+            return None
+
+        # lấy ra thao tác gần nhất
+        action = self._lich_su.pop()
+        action_type = action[0]
+        ma_bao_hanh = action[1]
+
+        if action_type == "dat":
+            self.ds_bao_hanh.pop()
+        elif action_type == "huy":
+            vi_tri = action[2]
+            self.ds_bao_hanh.insert(vi_tri, ma_bao_hanh)
+
+        self._lam_lai.push(action)
+        return ma_bao_hanh
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_bao_hanh (không gọi dat_bao_hanh, huy_bao_hanh),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã bảo hành. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
-        pass
+        if self._lam_lai.is_empty():
+            return None
+
+        # lấy ra thao tác gần nhất
+        action = self._lam_lai.pop()
+        action_type = action[0]
+        ma_bao_hanh = action[1]
+
+        if action_type == "dat":
+            self.ds_bao_hanh.append(ma_bao_hanh)
+        elif action_type == "huy":
+            self.ds_bao_hanh.remove(ma_bao_hanh)
+
+        self._lich_su.push(action)
+
+        return ma_bao_hanh
+
+
+
+
