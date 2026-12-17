@@ -1,9 +1,9 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
-
+# pha 1 nha thầy e commit lại cho thầy dễ xem
 - **Mã đề:** 10
 - **Họ tên:** Lê Phước Lộc
 - **Lớp:** CNTT5
-- **Link repository:**
+- **Link repository:** https://github.com/it202rikkei/HCM_KS25_CNTT5_CTDL-GT_H01
 - **Hệ điều hành (Windows/macOS):** window
 - **Phiên bản Python (gõ `python --version`):** Python 3.14.2
 
