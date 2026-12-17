@@ -5,7 +5,7 @@
 - **Lớp:** CNTT5
 - **Link repository:**
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):** Gemini
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:** 
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng: https://share.gemini.google/wKHzKapfUgqZ** 
 
 ## 4.6. Máy rời hàng chờ
 
